@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* 整体容器：使用 Flex 布局让两个产品并排 */
+  .container {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    gap: 40px;               /* 两个产品之间的间距 */
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* 单个产品块 */
+  .product-card {
+    flex: 1;                 /* 两个卡片等宽 */
+    display: flex;
+    flex-direction: column;  /* 内部元素纵向排列 */
+    align-items: center;     /* 内部元素水平居中 */
+  }
+
+  /* 图片容器：固定高度确保下方的背景条对齐 */
+  .image-box {
+    height: 250px;           /* 统一高度 */
+    display: flex;
+    align-items: flex-end;   /* 让图片在容器底部对齐 */
+    margin-bottom: 15px;
+  }
+
+  .image-box img {
+    max-width: 250px;
+    height: auto;
+  }
+
+  /* 灰色背景条：关键修改点 */
+  .title-bar {
+    background-color: #d3d3d3; /* 灰色背景 */
+    width: 100%;               /* 宽度撑满父容器 */
+    text-align: center;
+    padding: 6px 0;
+    font-weight: bold;
+  }
+
+  .title-bar a {
+    color: blue;
+    text-decoration: none;
+  }
+
+  /* 规格列表：左对齐 */
+  .specs {
+    align-self: flex-start;    /* 强制列表框在卡片内靠左 */
+    margin-left: 20%;          /* 根据图片位置调整左边距 */
+  }
+
+  .specs ul {
+    list-style-type: disc;
+    padding-left: 20px;
+  }
+
+  /* 分割线样式 */
+  hr {
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<h2>Product</h2>
+
+<div class="container">
+  <div class="product-card">
+    <div class="image-box">
+      <img src="img1.jpg" alt="D60">
+    </div>
+    <div class="title-bar">
+      <a href="#">D60</a>
+    </div>
+    <div class="specs">
+      <ul>
+        <li>10.2-Megapixel</li>
+        <li>Price: 10,000</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="image-box">
+      <img src="img2.jpg" alt="P6000">
+    </div>
+    <div class="title-bar">
+      <a href="#">P6000</a>
+    </div>
+    <div class="specs">
+      <ul>
+        <li>13.5-Megapixel</li>
+        <li>Price: 6,000</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr>
+<div style="text-align: center;">
+  <p><strong>Big Sale!!!</strong></p>
+  <p>Start from now, you can save <span style="color: red;">10%</span>.</p>
+</div>
+<hr>
+
+<p>Enter your email and click "Place Order" button</p>
+Email: <input type="text"> <button>Order</button>
+
+</body>
+</html>
